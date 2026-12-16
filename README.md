@@ -6,8 +6,8 @@ server. Build and test with Docker, Bash and jq on Linux.
     docker build -t factory .
     bash smoke.sh factory
 
-The test pulls Qwen 2.5 0.5B before disconnecting the model from the default
-network. Pi gets a read-only container, temporary scratch space, the read
+The test uses Qwen 2.5 0.5B with a 4096-token context and temperature zero.
+It disconnects Ollama from the default network before starting Pi. Pi gets a read-only container, temporary scratch space, the read
 tool and an internal network with the model. No host folders or credentials
 are mounted. The test checks the actual tool result, since a small model can
 misquote it. It does not test coding quality or isolation from a real lab.
