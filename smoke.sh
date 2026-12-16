@@ -8,6 +8,8 @@ until docker exec "$model" ollama list >/dev/null; do docker inspect -f '{{.Stat
 if [[ $1 == --prepare || -z ${2:-} ]]; then
   docker exec "$model" ollama pull qwen2.5:0.5b
   if [[ $1 == --prepare ]]; then exit 0; fi
+else
+  docker exec "$model" ollama show qwen2.5:0.5b >/dev/null
 fi
 docker network connect --alias model "$net" "$model"
 docker network disconnect bridge "$model"
