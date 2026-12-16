@@ -2,9 +2,15 @@
 set -euo pipefail
 net=$(docker network create --internal "factory-$$")
 trap 'if [[ -n ${model:-} ]]; then docker rm -fv "$model" >/dev/null; fi; docker network rm "$net" >/dev/null' EXIT
-model=$(docker run -d -e OLLAMA_CONTEXT_LENGTH=4096 ollama/ollama@sha256:a5409cb903d30f9cd67e9f430dd336ddc9274e16fd78f75b675c42065991b4fd)
+# A named volume can carry the model across a firewalled VM restart.
+model=$(docker run -d -v "${2:+$2:}/root/.ollama" -e OLLAMA_CONTEXT_LENGTH=4096 ollama/ollama@sha256:a5409cb903d30f9cd67e9f430dd336ddc9274e16fd78f75b675c42065991b4fd)
 until docker exec "$model" ollama list >/dev/null; do docker inspect -f '{{.State.Running}}' "$model" | grep -qx true; sleep 1; done
-docker exec "$model" ollama pull qwen2.5:0.5b
+if [[ $1 == --prepare || -z ${2:-} ]]; then
+  docker exec "$model" ollama pull qwen2.5:0.5b
+  if [[ $1 == --prepare ]]; then exit 0; fi
+else
+  docker exec "$model" ollama show qwen2.5:0.5b >/dev/null
+fi
 docker network connect --alias model "$net" "$model"
 docker network disconnect bridge "$model"
 

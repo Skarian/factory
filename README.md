@@ -6,6 +6,11 @@ server. Build and test with Docker and Bash on Linux.
     docker build -t factory .
     bash smoke.sh factory
 
+For a VM that loses internet access, create a Docker volume with
+`cache=$(docker volume create)` and run `bash smoke.sh --prepare "$cache"`.
+After the firewall is active, run `bash smoke.sh factory "$cache"` on the
+same VM, then `docker volume rm "$cache"`. The second run skips the model pull.
+
 The test calls Pi's read tool offline and checks the exact container hostname.
 It then runs the Pi CLI on an internal network with Qwen 2.5 0.5B and requires
 a nonempty reply. Both runs use read-only containers without host mounts or
