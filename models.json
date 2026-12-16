@@ -4,7 +4,7 @@
       "baseUrl": "http://model:11434/v1",
       "api": "openai-completions",
       "apiKey": "local-only",
-      "models": [{"id": "smoke", "contextWindow": 4096, "maxTokens": 512}]
+      "models": [{"id": "qwen2.5:0.5b", "contextWindow": 4096, "maxTokens": 512}]
     }
   }
 }

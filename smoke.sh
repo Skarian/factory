@@ -6,7 +6,7 @@ model=$(docker run -d ollama/ollama@sha256:a5409cb903d30f9cd67e9f430dd336ddc9274
 until docker exec "$model" ollama list >/dev/null; do docker inspect -f '{{.State.Running}}' "$model" | grep -qx true; sleep 1; done
 docker exec "$model" ollama pull qwen2.5:0.5b
 printf 'FROM qwen2.5:0.5b\nPARAMETER temperature 0\nPARAMETER num_ctx 4096\n' |
-  docker exec -i "$model" sh -c 'cat >/tmp/Modelfile && ollama create smoke -f /tmp/Modelfile'
+  docker exec -i "$model" sh -c 'cat >/tmp/Modelfile && ollama create qwen2.5:0.5b -f /tmp/Modelfile'
 docker network connect --alias model "$net" "$model"
 docker network disconnect bridge "$model"
 

@@ -4,4 +4,4 @@ USER node
 WORKDIR /workspace
 COPY models.json /home/node/.pi/agent/models.json
 ENV PI_SKIP_VERSION_CHECK=1
-ENTRYPOINT ["pi", "--provider", "local", "--model", "smoke", "--no-session", "--no-extensions", "--no-skills", "--tools", "read"]
+ENTRYPOINT ["pi", "--provider", "local", "--model", "qwen2.5:0.5b", "--no-session", "--no-extensions", "--no-skills", "--tools", "read"]
