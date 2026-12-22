@@ -15,6 +15,7 @@ jobs:
           persist-credentials: false
       - run: docker build -t factory .
       - run: bash smoke.sh factory
+      - run: bash package-native.sh
       - if: github.event_name == 'push'
         shell: bash
         run: docker save factory | gzip > factory.tar.gz
@@ -22,7 +23,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: image
-          path: factory.tar.gz
+          path: |
+            factory.tar.gz
+            factory-linux-x64.tar.gz
           retention-days: 1
   release:
     if: github.event_name == 'push'
@@ -37,5 +40,5 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha256sum factory.tar.gz > SHA256SUMS
-          gh release create "pi-$GITHUB_SHA" factory.tar.gz SHA256SUMS --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --notes "Pi agent image for the disposable inference test."
+          sha256sum factory.tar.gz factory-linux-x64.tar.gz > SHA256SUMS
+          gh release create "pi-$GITHUB_SHA" factory.tar.gz factory-linux-x64.tar.gz SHA256SUMS --target "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY" --notes "Pi for Debian 12 x86-64 and the disposable inference image."

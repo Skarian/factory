@@ -1,5 +1,9 @@
 # Factory
 
+On Debian 12 x86-64, verify the release checksum for `factory-linux-x64.tar.gz`,
+extract it under `/opt/pi` and run `PATH=/opt/pi/bin:$PATH pi` as a regular user.
+Configure your own model provider. The disposable Ollama settings stay in Docker.
+
 The first workload runs Pi as a non-root user against a disposable Ollama
 server. Build and test with Docker and Bash on Linux.
 
